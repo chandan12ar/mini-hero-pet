@@ -1,5 +1,5 @@
 const path = require('path');
-const { app, BrowserWindow, screen } = require('electron');
+const { app, BrowserWindow, screen, ipcMain } = require('electron');
 
 let mainWindow = null;
 
@@ -28,6 +28,12 @@ function createWindow() {
   mainWindow.setIgnoreMouseEvents(true, { forward: true });
   mainWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
 }
+
+ipcMain.on('set-ignore-mouse-events', (event, ignore, options) => {
+  if (mainWindow) {
+    mainWindow.setIgnoreMouseEvents(ignore, options);
+  }
+});
 
 app.whenReady().then(createWindow);
 

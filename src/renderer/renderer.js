@@ -1,3 +1,4 @@
+const { ipcRenderer } = require('electron');
 const { pickNextAmbientState, stateDuration, pickWalkTarget } = require('./stateMachine');
 
 const blob = document.getElementById('blob');
@@ -7,6 +8,8 @@ let currentMood = 'neutral';
 let currentLeft = Math.round(Math.random() * (window.innerWidth - BLOB_SIZE));
 let currentBottom = 20;
 let ambientTimer = null;
+let isDragging = false;
+let dragOffset = { x: 0, y: 0 };
 
 function applyState(state) {
   blob.className = `state-${state}`;
@@ -29,6 +32,42 @@ function ambientTick() {
   const duration = stateDuration(state, currentMood, Math.random);
   ambientTimer = setTimeout(ambientTick, duration);
 }
+
+function isPointInBlob(x, y) {
+  const rect = blob.getBoundingClientRect();
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+
+window.addEventListener('mousemove', (e) => {
+  if (isDragging) {
+    blob.style.transition = 'none';
+    currentLeft = e.clientX - dragOffset.x;
+    currentBottom = window.innerHeight - e.clientY - dragOffset.y;
+    blob.style.left = `${currentLeft}px`;
+    blob.style.bottom = `${currentBottom}px`;
+    return;
+  }
+  const hovering = isPointInBlob(e.clientX, e.clientY);
+  ipcRenderer.send('set-ignore-mouse-events', !hovering, { forward: true });
+});
+
+blob.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  clearTimeout(ambientTimer);
+  applyState('held');
+  const rect = blob.getBoundingClientRect();
+  dragOffset.x = e.clientX - rect.left;
+  dragOffset.y = rect.bottom - e.clientY;
+  e.preventDefault();
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  applyState('happy');
+  const duration = stateDuration('happy', currentMood, Math.random);
+  ambientTimer = setTimeout(ambientTick, duration);
+});
 
 function init() {
   blob.style.position = 'absolute';
