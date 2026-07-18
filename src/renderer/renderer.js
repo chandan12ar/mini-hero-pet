@@ -1,5 +1,6 @@
 const { ipcRenderer } = require('electron');
 const { pickNextAmbientState, stateDuration, pickWalkTarget } = require('./stateMachine');
+const sound = require('./sound');
 
 const blob = document.getElementById('blob');
 const BLOB_SIZE = 60;
@@ -55,6 +56,7 @@ blob.addEventListener('mousedown', (e) => {
   isDragging = true;
   clearTimeout(ambientTimer);
   applyState('held');
+  sound.playPop();
   const rect = blob.getBoundingClientRect();
   dragOffset.x = e.clientX - rect.left;
   dragOffset.y = rect.bottom - e.clientY;
@@ -65,6 +67,7 @@ window.addEventListener('mouseup', () => {
   if (!isDragging) return;
   isDragging = false;
   applyState('happy');
+  sound.playChirp();
   const duration = stateDuration('happy', currentMood, Math.random);
   ambientTimer = setTimeout(ambientTick, duration);
 });
