@@ -8,7 +8,19 @@ you're coding and calms down when you're not.
 He's deliberately small, slow, and quiet. He never blocks your clicks, never steals focus,
 and never makes a sound unless you ask him to.
 
-> 📸 Screenshots coming soon.
+## Screenshots
+
+Standing guard at the bottom of the desktop:
+
+![Standing on the desktop](screenshots/standing-on-desktop.png)
+
+Thrusters on — flying to a new spot:
+
+![Flying over the desktop](screenshots/flying-over-desktop.png)
+
+He floats above your apps without ever blocking them:
+
+![Hovering over the browser](screenshots/hovering-over-browser.png)
 
 ## Features
 
