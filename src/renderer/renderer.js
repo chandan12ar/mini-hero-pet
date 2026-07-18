@@ -10,6 +10,7 @@ let currentLeft = Math.round(Math.random() * (window.innerWidth - BLOB_SIZE));
 let currentBottom = 20;
 let ambientTimer = null;
 let isDragging = false;
+let isPaused = false;
 let dragOffset = { x: 0, y: 0 };
 
 function applyState(state) {
@@ -70,6 +71,19 @@ window.addEventListener('mouseup', () => {
   sound.playChirp();
   const duration = stateDuration('happy', currentMood, Math.random);
   ambientTimer = setTimeout(ambientTick, duration);
+});
+
+ipcRenderer.on('mute-change', (event, muted) => {
+  sound.setMuted(muted);
+});
+
+ipcRenderer.on('pause-change', (event, paused) => {
+  isPaused = paused;
+  if (paused) {
+    clearTimeout(ambientTimer);
+  } else {
+    ambientTick();
+  }
 });
 
 function init() {

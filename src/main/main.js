@@ -1,7 +1,9 @@
 const path = require('path');
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
+const { createTray } = require('./tray');
 
 let mainWindow = null;
+let tray = null;
 
 function createWindow() {
   const primaryDisplay = screen.getPrimaryDisplay();
@@ -35,7 +37,19 @@ ipcMain.on('set-ignore-mouse-events', (event, ignore, options) => {
   }
 });
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  createWindow();
+  tray = createTray({
+    initialMuted: false,
+    onToggleMute: (muted) => {
+      if (mainWindow) mainWindow.webContents.send('mute-change', muted);
+    },
+    onTogglePause: (paused) => {
+      if (mainWindow) mainWindow.webContents.send('pause-change', paused);
+    },
+    onQuit: () => app.quit(),
+  });
+});
 
 app.on('window-all-closed', () => {
   app.quit();
