@@ -2,10 +2,13 @@
 
 ## Summary
 
-A small ambient desktop companion for Windows: a marble/blob creature that lives on top of
-the desktop, wanders around, reacts when clicked or dragged, and subtly shifts mood based on
-which app you have focused (more energetic while coding, calmer otherwise). Inspired by the
-VS Code Pets extension, but running over the whole desktop instead of inside the editor.
+A small ambient desktop companion for Windows: a chibi-style armored miniature (revised from
+the original marble/blob design after user feedback) that lives on top of the desktop, wanders
+around slowly, occasionally flies with boot thrusters, reacts when clicked or dragged, and
+subtly shifts mood based on which app you have focused (more energetic while coding, calmer
+otherwise). Inspired by the VS Code Pets extension, but running over the whole desktop instead
+of inside the editor. Movement is deliberately slow and sparse so the pet never feels like a
+screen distraction.
 
 ## Goals
 
