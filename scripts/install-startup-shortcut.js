@@ -2,12 +2,12 @@ const path = require('path');
 const os = require('os');
 const { execFileSync } = require('child_process');
 
-const exePath = path.resolve(__dirname, '..', 'dist', 'DesktopBlobPet.exe');
+const exePath = path.resolve(__dirname, '..', 'dist', 'MiniHeroPet.exe');
 const startupDir = path.join(
   os.homedir(),
   'AppData', 'Roaming', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup'
 );
-const shortcutPath = path.join(startupDir, 'DesktopBlobPet.lnk');
+const shortcutPath = path.join(startupDir, 'MiniHeroPet.lnk');
 
 const psScript = [
   '$WshShell = New-Object -ComObject WScript.Shell',

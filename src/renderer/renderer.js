@@ -104,8 +104,10 @@ window.addEventListener('mouseup', () => {
   applyState('happy');
   sound.playChirp();
   ipcRenderer.send('save-position', { left: currentLeft, bottom: currentBottom });
-  const duration = stateDuration('happy', currentMood, Math.random);
-  ambientTimer = setTimeout(ambientTick, duration);
+  if (!isPaused) {
+    const duration = stateDuration('happy', currentMood, Math.random);
+    ambientTimer = setTimeout(ambientTick, duration);
+  }
 });
 
 ipcRenderer.on('mute-change', (event, muted) => {

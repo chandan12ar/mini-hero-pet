@@ -1,7 +1,9 @@
 {
-  "name": "desktop-blob-pet",
+  "name": "mini-hero-pet",
   "version": "1.0.0",
-  "description": "A small ambient desktop companion blob",
+  "description": "A tiny chibi armored hero that lives on your Windows desktop - walks, sits, flies, and reacts to what you're working on",
+  "author": "Chandan",
+  "license": "MIT",
   "private": true,
   "main": "src/main/main.js",
   "engines": {
@@ -22,8 +24,8 @@
     "electron-store": "^8.2.0"
   },
   "build": {
-    "appId": "com.chandan.desktopblobpet",
-    "productName": "DesktopBlobPet",
+    "appId": "com.chandan.miniheropet",
+    "productName": "MiniHeroPet",
     "files": [
       "src/**/*"
     ],
@@ -32,7 +34,7 @@
       "signAndEditExecutable": false
     },
     "portable": {
-      "artifactName": "DesktopBlobPet.exe"
+      "artifactName": "MiniHeroPet.exe"
     }
   }
 }

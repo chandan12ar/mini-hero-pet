@@ -6,7 +6,7 @@ const ICON_DATA_URL =
 function createTray({ initialMuted, onToggleMute, onTogglePause, onQuit }) {
   const icon = nativeImage.createFromDataURL(ICON_DATA_URL);
   const tray = new Tray(icon);
-  tray.setToolTip('Desktop Blob Pet');
+  tray.setToolTip('Mini Hero Pet');
 
   let muted = initialMuted;
   let paused = false;
