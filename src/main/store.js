@@ -3,7 +3,7 @@ const Store = require('electron-store');
 let store;
 const memoryFallback = {
   position: { left: 100, bottom: 20 },
-  muted: false,
+  muted: true,
 };
 
 function getStore() {

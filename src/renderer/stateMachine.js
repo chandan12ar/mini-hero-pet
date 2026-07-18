@@ -2,8 +2,8 @@ const AMBIENT_STATES = ['walk', 'sit', 'idle', 'lookAround', 'fly'];
 
 const DURATION_RANGES_MS = {
   walk: [3000, 6000],
-  sit: [4000, 9000],
-  idle: [3000, 6000],
+  sit: [6000, 14000],
+  idle: [4000, 9000],
   lookAround: [1200, 2000],
   fly: [3000, 5000],
   happy: [600, 600],
@@ -12,10 +12,10 @@ const DURATION_RANGES_MS = {
 
 function pickNextAmbientState(rng = Math.random) {
   const r = rng();
-  if (r < 0.3) return 'walk';
+  if (r < 0.25) return 'walk';
   if (r < 0.55) return 'sit';
-  if (r < 0.8) return 'idle';
-  if (r < 0.92) return 'lookAround';
+  if (r < 0.82) return 'idle';
+  if (r < 0.96) return 'lookAround';
   return 'fly';
 }
 

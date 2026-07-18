@@ -4,27 +4,34 @@ const { pickNextAmbientState, stateDuration, pickWalkTarget } = require('../src/
 
 test('pickNextAmbientState picks walk for low random values', () => {
   assert.equal(pickNextAmbientState(() => 0), 'walk');
-  assert.equal(pickNextAmbientState(() => 0.29), 'walk');
+  assert.equal(pickNextAmbientState(() => 0.24), 'walk');
 });
 
 test('pickNextAmbientState picks sit for mid-low random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.3), 'sit');
+  assert.equal(pickNextAmbientState(() => 0.25), 'sit');
   assert.equal(pickNextAmbientState(() => 0.54), 'sit');
 });
 
 test('pickNextAmbientState picks idle for mid random values', () => {
   assert.equal(pickNextAmbientState(() => 0.55), 'idle');
-  assert.equal(pickNextAmbientState(() => 0.79), 'idle');
+  assert.equal(pickNextAmbientState(() => 0.81), 'idle');
 });
 
 test('pickNextAmbientState picks lookAround for mid-high random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.8), 'lookAround');
-  assert.equal(pickNextAmbientState(() => 0.91), 'lookAround');
+  assert.equal(pickNextAmbientState(() => 0.82), 'lookAround');
+  assert.equal(pickNextAmbientState(() => 0.95), 'lookAround');
 });
 
 test('pickNextAmbientState picks fly rarely, for high random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.92), 'fly');
+  assert.equal(pickNextAmbientState(() => 0.96), 'fly');
   assert.equal(pickNextAmbientState(() => 0.99), 'fly');
+});
+
+test('stateDuration gives sit and idle long calm ranges', () => {
+  assert.equal(stateDuration('sit', 'neutral', () => 0), 6000);
+  assert.equal(stateDuration('sit', 'neutral', () => 1), 14000);
+  assert.equal(stateDuration('idle', 'neutral', () => 0), 4000);
+  assert.equal(stateDuration('idle', 'neutral', () => 1), 9000);
 });
 
 test('stateDuration scales with mood', () => {
