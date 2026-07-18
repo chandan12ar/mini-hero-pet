@@ -6,7 +6,7 @@ const blob = document.getElementById('blob');
 const BLOB_SIZE = 60;
 
 let currentMood = 'neutral';
-let currentLeft = Math.round(Math.random() * (window.innerWidth - BLOB_SIZE));
+let currentLeft = 100;
 let currentBottom = 20;
 let ambientTimer = null;
 let isDragging = false;
@@ -69,6 +69,7 @@ window.addEventListener('mouseup', () => {
   isDragging = false;
   applyState('happy');
   sound.playChirp();
+  ipcRenderer.send('save-position', { left: currentLeft, bottom: currentBottom });
   const duration = stateDuration('happy', currentMood, Math.random);
   ambientTimer = setTimeout(ambientTick, duration);
 });
@@ -90,7 +91,12 @@ ipcRenderer.on('mood-change', (event, mood) => {
   currentMood = mood;
 });
 
-function init() {
+async function init() {
+  const initialState = await ipcRenderer.invoke('get-initial-state');
+  currentLeft = initialState.position.left;
+  currentBottom = initialState.position.bottom;
+  sound.setMuted(initialState.muted);
+
   blob.style.position = 'absolute';
   blob.style.left = `${currentLeft}px`;
   blob.style.bottom = `${currentBottom}px`;

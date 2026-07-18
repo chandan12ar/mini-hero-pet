@@ -2,6 +2,7 @@ const path = require('path');
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
 const { createTray } = require('./tray');
 const { startMonitoring } = require('./activeWindowMonitor');
+const { getPosition, setPosition, getMuted, setMuted } = require('./store');
 
 let mainWindow = null;
 let tray = null;
@@ -46,11 +47,21 @@ ipcMain.on('set-ignore-mouse-events', (event, ignore, options) => {
   }
 });
 
+ipcMain.handle('get-initial-state', () => ({
+  position: getPosition(),
+  muted: getMuted(),
+}));
+
+ipcMain.on('save-position', (event, position) => {
+  setPosition(position);
+});
+
 app.whenReady().then(() => {
   createWindow();
   tray = createTray({
-    initialMuted: false,
+    initialMuted: getMuted(),
     onToggleMute: (muted) => {
+      setMuted(muted);
       if (mainWindow) mainWindow.webContents.send('mute-change', muted);
     },
     onTogglePause: (paused) => {
