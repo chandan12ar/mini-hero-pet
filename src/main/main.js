@@ -1,6 +1,7 @@
 const path = require('path');
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
 const { createTray } = require('./tray');
+const { startMonitoring } = require('./activeWindowMonitor');
 
 let mainWindow = null;
 let tray = null;
@@ -29,6 +30,14 @@ function createWindow() {
   mainWindow.setAlwaysOnTop(true, 'screen-saver');
   mainWindow.setIgnoreMouseEvents(true, { forward: true });
   mainWindow.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+
+  mainWindow.webContents.once('did-finish-load', () => {
+    startMonitoring((mood) => {
+      if (mainWindow) {
+        mainWindow.webContents.send('mood-change', mood);
+      }
+    });
+  });
 }
 
 ipcMain.on('set-ignore-mouse-events', (event, ignore, options) => {

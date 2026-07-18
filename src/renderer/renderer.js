@@ -86,6 +86,10 @@ ipcRenderer.on('pause-change', (event, paused) => {
   }
 });
 
+ipcRenderer.on('mood-change', (event, mood) => {
+  currentMood = mood;
+});
+
 function init() {
   blob.style.position = 'absolute';
   blob.style.left = `${currentLeft}px`;
