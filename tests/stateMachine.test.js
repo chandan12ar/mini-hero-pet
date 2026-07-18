@@ -4,28 +4,38 @@ const { pickNextAmbientState, stateDuration, pickWalkTarget } = require('../src/
 
 test('pickNextAmbientState picks walk for low random values', () => {
   assert.equal(pickNextAmbientState(() => 0), 'walk');
-  assert.equal(pickNextAmbientState(() => 0.49), 'walk');
+  assert.equal(pickNextAmbientState(() => 0.39), 'walk');
 });
 
 test('pickNextAmbientState picks sit for mid-low random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.5), 'sit');
-  assert.equal(pickNextAmbientState(() => 0.69), 'sit');
+  assert.equal(pickNextAmbientState(() => 0.4), 'sit');
+  assert.equal(pickNextAmbientState(() => 0.54), 'sit');
 });
 
-test('pickNextAmbientState picks idle for mid-high random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.7), 'idle');
-  assert.equal(pickNextAmbientState(() => 0.84), 'idle');
+test('pickNextAmbientState picks idle for mid random values', () => {
+  assert.equal(pickNextAmbientState(() => 0.55), 'idle');
+  assert.equal(pickNextAmbientState(() => 0.69), 'idle');
 });
 
-test('pickNextAmbientState picks lookAround for high random values', () => {
-  assert.equal(pickNextAmbientState(() => 0.85), 'lookAround');
-  assert.equal(pickNextAmbientState(() => 0.99), 'lookAround');
+test('pickNextAmbientState picks lookAround for mid-high random values', () => {
+  assert.equal(pickNextAmbientState(() => 0.7), 'lookAround');
+  assert.equal(pickNextAmbientState(() => 0.84), 'lookAround');
+});
+
+test('pickNextAmbientState picks fly for high random values', () => {
+  assert.equal(pickNextAmbientState(() => 0.85), 'fly');
+  assert.equal(pickNextAmbientState(() => 0.99), 'fly');
 });
 
 test('stateDuration scales with mood', () => {
   assert.equal(stateDuration('walk', 'neutral', () => 0), 1500);
   assert.equal(stateDuration('walk', 'energetic', () => 0), 1050);
   assert.equal(stateDuration('walk', 'calm', () => 0), 1950);
+});
+
+test('stateDuration covers the fly state', () => {
+  assert.equal(stateDuration('fly', 'neutral', () => 0), 2000);
+  assert.equal(stateDuration('fly', 'neutral', () => 1), 4000);
 });
 
 test('stateDuration returns Infinity for held state', () => {
