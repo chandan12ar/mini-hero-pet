@@ -28,7 +28,8 @@
       "src/**/*"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "signAndEditExecutable": false
     },
     "portable": {
       "artifactName": "DesktopBlobPet.exe"
